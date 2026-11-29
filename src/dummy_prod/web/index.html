@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FactIndic — Multilingual Factual Summarization</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FactIndic</h1>
+      <span class="version-tag">v4 A–H Pipeline</span>
+    </div>
+    <div class="status-cluster">
+      <span class="status-dot" id="healthDot"></span>
+      <span id="healthText" class="mono">Checking backend…</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane pane-input">
+      <div class="panel-head">
+        <h2>Source Input</h2>
+        <select id="exampleSelect" class="select-input">
+          <option value="">Load Sample…</option>
+        </select>
+      </div>
+
+      <textarea id="sourceText" class="source-textarea" rows="12"
+        placeholder="Paste English, Hindi (Devanagari), Roman Hinglish, or Devanagari Hinglish text…"></textarea>
+
+      <div class="controls-row">
+        <label>Length
+          <select id="summaryLength" class="select-input">
+            <option value="short">Short</option>
+            <option value="concise" selected>Concise</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </label>
+        <label>Fact Budget
+          <input id="factBudget" type="number" min="1" max="20" value="6" class="num-input" />
+        </label>
+        <button id="summarizeBtn" type="button" class="btn-primary">Summarize &amp; Verify</button>
+      </div>
+      <div id="errorBox" class="error-banner" hidden></div>
+    </section>
+
+    <section class="pane pane-output">
+      <div id="emptyState" class="empty-state">
+        Run a passage to inspect Verified Final Summary, extracted claims, source facts, and A–H coverage.
+      </div>
+
+      <div id="loadingState" class="loading-state" hidden>Running FactIndic Stages A–H…</div>
+
+      <div id="resultsBox" class="results-box" hidden>
+        <article class="summary-card">
+          <div class="summary-head">
+            <h2>Verified Final Summary</h2>
+            <div id="summaryBadges" class="badge-group"></div>
+          </div>
+          <div id="summaryMetrics" class="metrics-strip mono"></div>
+          <p id="finalSummaryText" class="summary-prose"></p>
+        </article>
+
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-tab="claims">Claims (<span id="countClaims">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="facts">Source Facts (<span id="countFacts">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="coverage">Coverage &amp; Stages</button>
+          <button type="button" class="tab-btn" data-tab="json">JSON Audit</button>
+        </div>
+
+        <div id="tab-claims" class="tab-panel"></div>
+        <div id="tab-facts" class="tab-panel" hidden></div>
+        <div id="tab-coverage" class="tab-panel" hidden></div>
+        <pre id="tab-json" class="tab-panel json-pre mono" hidden></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js?v=1"></script>
+</body>
+</html>
